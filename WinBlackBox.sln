@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinBlackBox", "src\Viewer\WinBlackBox.csproj", "{D8C3A919-8129-4230-BEE2-53E7742990B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinBlackBox.Recorder", "src\Recorder\WinBlackBox.Recorder.csproj", "{CB127803-1198-450D-AF7B-57619CF2D98F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8C3A919-8129-4230-BEE2-53E7742990B0}.Debug|x64.ActiveCfg = Debug|x64
+		{D8C3A919-8129-4230-BEE2-53E7742990B0}.Debug|x64.Build.0 = Debug|x64
+		{D8C3A919-8129-4230-BEE2-53E7742990B0}.Release|x64.ActiveCfg = Release|x64
+		{D8C3A919-8129-4230-BEE2-53E7742990B0}.Release|x64.Build.0 = Release|x64
+		{CB127803-1198-450D-AF7B-57619CF2D98F}.Debug|x64.ActiveCfg = Debug|x64
+		{CB127803-1198-450D-AF7B-57619CF2D98F}.Debug|x64.Build.0 = Debug|x64
+		{CB127803-1198-450D-AF7B-57619CF2D98F}.Release|x64.ActiveCfg = Release|x64
+		{CB127803-1198-450D-AF7B-57619CF2D98F}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal

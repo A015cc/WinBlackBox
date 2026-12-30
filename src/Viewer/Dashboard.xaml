@@ -1,0 +1,264 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="WinBlackBox" Width="1260" Height="910" MinWidth="970" MinHeight="640" WindowStartupLocation="CenterScreen" Background="#0B1220" Foreground="#E6EEF7" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="hint" Color="#9BACC2" />
+    <SolidColorBrush x:Key="mint" Color="#54E1BC" />
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#213249" />
+      <Setter Property="Foreground" Value="#DCE9F7" />
+      <Setter Property="Padding" Value="13,8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Margin" Value="3,0" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="face" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="6">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="face" Property="Opacity" Value="0.78" />
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="face" Property="Opacity" Value="0.62" />
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="face" Property="Opacity" Value="0.45" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="#0C1625" />
+      <Setter Property="Foreground" Value="#E6EEF7" />
+      <Setter Property="BorderBrush" Value="#34465E" />
+      <Setter Property="CaretBrush" Value="White" />
+      <Setter Property="Padding" Value="7,5" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="panel" TargetType="Border">
+      <Setter Property="Background" Value="#131F31" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Padding" Value="16,13" />
+    </Style>
+    <Style x:Key="card" TargetType="Border" BasedOn="{StaticResource panel}">
+      <Setter Property="Margin" Value="0,0,8,0" />
+      <Setter Property="Padding" Value="13,12" />
+    </Style>
+    <Style x:Key="sub" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource hint}" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style x:Key="big" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,4" />
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Opacity="0" Command="ScrollBar.PageUpCommand" />
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border Background="#405572" Margin="2,0" CornerRadius="3" />
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Opacity="0" Command="ScrollBar.PageDownCommand" />
+                </Track.IncreaseRepeatButton>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="root" CornerRadius="7" Padding="10,9" Margin="0,0,3,3" Background="Transparent">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="root" Property="Background" Value="#1D3048" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="root" Property="Background" Value="#234257" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="22,16,22,13">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,17">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+        <CheckBox Name="Startup" Foreground="#C4D4E6" Content="{DynamicResource Label.Startup}" VerticalContentAlignment="Center" VerticalAlignment="Center" Margin="0,0,14,0" ToolTip="{DynamicResource Label.StartupTip}" />
+        <Button Name="Start" Content="{DynamicResource Label.Start}" Visibility="Collapsed" />
+        <Button Name="Folder" Content="{DynamicResource Label.Folder}" />
+        <Button Name="Export" Content="{DynamicResource Label.Export}" ToolTip="{DynamicResource Label.ExportTip}" />
+        <Button Name="Mark" Background="#54E1BC" Foreground="#062A27" FontWeight="SemiBold" Content="{DynamicResource Label.Mark}" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <Path Data="M 0,16 L 7,16 13,3 20,29 26,13 35,13" Stroke="#54E1BC" StrokeThickness="3.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="1,0,11,0" />
+        <TextBlock Text="WinBlackBox" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+        <TextBlock Name="Status" Foreground="{StaticResource mint}" VerticalAlignment="Center" Margin="17,2,0,0" />
+      </StackPanel>
+    </DockPanel>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="276" />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Style="{StaticResource panel}" Padding="12,14,10,10">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Margin="3,0,4,8">
+            <DockPanel>
+              <TextBlock Name="Count" DockPanel.Dock="Right" Style="{StaticResource sub}" VerticalAlignment="Center" />
+              <TextBlock Text="{DynamicResource Label.Timeline}" FontSize="16" FontWeight="SemiBold" />
+            </DockPanel>
+            <Grid Margin="0,11,0,9">
+              <TextBox Name="Search" ToolTip="{DynamicResource Label.SearchTip}" />
+              <TextBlock Text="{DynamicResource Label.Search}" VerticalAlignment="Center" Margin="9,0" IsHitTestVisible="False" Foreground="#8195AE">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding Text, ElementName=Search}" Value="">
+                        <Setter Property="Visibility" Value="Visible" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+            </Grid>
+            <WrapPanel Name="Filters" />
+          </StackPanel>
+          <ListBox Name="Events" Background="Transparent" Foreground="#E1ECFA" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <DockPanel>
+                    <TextBlock Text="{Binding Label}" Foreground="{Binding Color}" FontSize="12" DockPanel.Dock="Right" />
+                    <TextBlock Text="{Binding Stamp}" Foreground="#99AEC9" FontSize="12" />
+                  </DockPanel>
+                  <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}" Margin="0,4,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Name="Scroll">
+        <StackPanel Margin="0,0,5,0">
+          <WrapPanel Margin="0,1,0,12">
+            <Button Name="Live" Content="{DynamicResource Label.Live}" Margin="0,0,6,0" />
+            <Button Name="Prev" Content="‹" ToolTip="{DynamicResource Label.Back}" />
+            <TextBox Name="When" Width="169" Margin="3,0" ToolTip="{DynamicResource Label.TimeTip}" />
+            <Button Name="Go" Content="{DynamicResource Label.Go}" />
+            <Button Name="Next" Content="›" ToolTip="{DynamicResource Label.Forward}" />
+            <StackPanel Name="Ranges" Orientation="Horizontal" Margin="9,0,0,0" />
+          </WrapPanel>
+          <Border Name="Notice" Style="{StaticResource panel}" Margin="0,0,0,12" Visibility="Collapsed">
+            <StackPanel>
+              <DockPanel>
+                <Button Name="Prior" DockPanel.Dock="Right" Content="{DynamicResource Label.Prior}" Visibility="Collapsed" Padding="8,5" Margin="9,0,0,0" />
+                <TextBlock Name="EventTitle" TextWrapping="Wrap" FontSize="15" FontWeight="Bold" Foreground="#F6C785" />
+              </DockPanel>
+              <TextBlock Name="EventDetail" TextWrapping="Wrap" Margin="0,5,0,0" Foreground="#BDCEE4" LineHeight="20" />
+            </StackPanel>
+          </Border>
+          <UniformGrid Columns="4" Margin="0,0,-8,12">
+            <Border Style="{StaticResource card}">
+              <StackPanel>
+                <TextBlock ToolTip="{DynamicResource Label.CpuTip}" Text="{DynamicResource Label.Cpu}" Style="{StaticResource sub}" />
+                <TextBlock Name="Cpu" Foreground="#54E1BC" Style="{StaticResource big}" />
+                <TextBlock Name="CpuInfo" Style="{StaticResource sub}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource card}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Label.Gpu}" Style="{StaticResource sub}" />
+                <TextBlock Name="Gpu" Foreground="#82AEFF" Style="{StaticResource big}" />
+                <TextBlock Name="GpuInfo" Style="{StaticResource sub}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource card}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Label.Ram}" Style="{StaticResource sub}" />
+                <TextBlock Name="Ram" Foreground="#D4A8FF" Style="{StaticResource big}" />
+                <TextBlock Name="RamInfo" Style="{StaticResource sub}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource card}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Label.Ping}" Style="{StaticResource sub}" />
+                <TextBlock Name="Ping" Foreground="#F4C683" Style="{StaticResource big}" />
+                <TextBlock Name="NetInfo" ToolTip="{DynamicResource Label.PingTip}" Style="{StaticResource sub}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </UniformGrid>
+          <Border Style="{StaticResource panel}" Margin="0,0,0,12">
+            <StackPanel>
+              <WrapPanel Name="Charts" />
+              <WrapPanel Name="Legend" Margin="1,12,0,2" />
+              <Canvas Name="Plot" Height="185" ClipToBounds="True" Cursor="Cross" Background="Transparent" />
+              <TextBlock Name="SampleTime" Style="{StaticResource sub}" Margin="0,5,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition Width="12" />
+              <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Border Style="{StaticResource panel}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Label.TopCpu}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <TextBlock Name="TopCpu" Foreground="#C1D1E6" LineHeight="22" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource panel}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Label.TopMem}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                <TextBlock Name="TopMem" Foreground="#C1D1E6" LineHeight="22" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+          </Grid>
+          <Border Style="{StaticResource panel}" Margin="0,0,0,12">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource Label.More}" FontWeight="SemiBold" />
+              <TextBlock Name="Disks" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="22" Foreground="#C1D1E6" />
+              <TextBlock Name="More" TextWrapping="Wrap" Margin="0,5,0,0" LineHeight="21" Foreground="#A7BDD6" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <DockPanel Grid.Row="2" Margin="1,11,0,0">
+      <TextBlock DockPanel.Dock="Right" Style="{StaticResource sub}" Text="{DynamicResource Label.Retention}" />
+      <TextBlock Name="Footer" Style="{StaticResource sub}" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+  </Grid>
+</Window>

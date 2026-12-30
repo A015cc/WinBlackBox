@@ -1,0 +1,36 @@
+# Output from the build, tests, Visual Studio, and packager
+/artifacts/
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.pdb
+*.dll
+*.exe
+*.zip
+*.nupkg
+
+# Measurements and local state never belong in source control
+data/
+reports/
+fixture/
+portable.flag
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.log.old
+*.dmp
+*.etl
+*.evtx
+*.csv
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.snk
+Thumbs.db
+Desktop.ini

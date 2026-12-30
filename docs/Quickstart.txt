@@ -1,0 +1,50 @@
+WinBlackBox 0.1.0    /    Windows x64
+
+Extract both EXE files to the same folder before opening WinBlackBox.exe.
+The tray recorder starts with the viewer. Closing the viewer leaves it running.
+To stop, right-click the tray icon and choose "Stop recording and exit".
+"Start at sign-in" is off by default. Disable it before moving the files.
+
+After a slowdown, choose "Mark now" in the tray or viewer. Select the marker
+in the event list, then click a point on the chart. The 10-minute window
+covers five minutes on each side. Choose Live to return to the present.
+Export writes summary.txt and samples.csv for the displayed time range.
+After a crash, reopen the viewer and check System and Power events.
+
+Use Folder to find your data. The default is %LOCALAPPDATA%\WinBlackBox.
+For portable storage, create an empty portable.flag next to both EXEs
+before starting either program. Keep that folder private and writable.
+Exit the recorder before changing modes, moving files or removing data.
+
+Data stays local. A gateway ping runs every five seconds. Samples expire
+after about 14 days. Selected Windows events and markers expire after
+about 30 days or 20,000 entries. Exports must be removed manually.
+Reports can identify your PC, processes, adapter and applications.
+Check them before sharing. No admin privileges or cloud account required.
+
+GPU readings require NVIDIA NVML. CPU temperature and package power
+require HWiNFO shared memory. Missing values appear as dashes.
+This release is unsigned. If you prefer, build from the source distribution.
+
+─────────────────────────────────────────────────────────────
+WinBlackBox 电脑黑匣子    /    Windows x64
+
+先把两个 EXE 解压到同一个文件夹，再打开 WinBlackBox.exe。
+关闭查看窗口后，托盘记录器继续运行。右键托盘图标可选择「停止记录并退出」。
+「登录自启」默认关闭。移动程序前请先取消勾选，并退出记录器。
+
+恢复操作后选择「标记此刻」，点击左侧对应的标记，再点曲线回看。
+默认显示前后各五分钟，点击「实时」回到当前。点击「导出报告」保存当前时间
+范围的 summary.txt 和 samples.csv。故障重启后重新打开程序，查看「系统」
+和「启停」事件。如果能定位到上次启动前的采样，界面会提供跳转按钮。
+
+点击「文件夹」打开本地数据目录，默认在 %LOCALAPPDATA%\WinBlackBox。
+如果希望数据跟随程序，在首次启动前于两个 EXE 旁新建空文件 portable.flag。
+请使用个人可写目录。更改存储方式、移动或清理数据前，先退出记录器和查看器。
+
+每五秒采样一次，同时探测本地网关。性能记录约保留十四天，所选事件和标记
+约保留三十天，最多两万条。导出报告由你自行清理。数据不会自动上传。
+报告可能包含设备、进程、网卡和应用名称，分享前请自行检查。
+
+GPU 数据需要 NVIDIA 的 NVML。CPU 温度及封装功耗需要 HWiNFO 共享内存。
+缺失读数以横线显示。版本未做代码签名，也可以从源码自行编译。
